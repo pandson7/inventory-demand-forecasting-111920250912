@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AWS Pricing Analysis - Inventory Demand Forecasting MVP</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">AWS Pricing Analysis - Inventory Demand Forecasting
+MVP</h1>
+</header>
+<h1
+id="inventory-demand-forecasting-mvp-cost-analysis-estimate-report">Inventory
+Demand Forecasting MVP Cost Analysis Estimate Report</h1>
+<h2 id="service-overview">Service Overview</h2>
+<p>Inventory Demand Forecasting MVP is a fully managed, serverless
+service that allows you to This project uses multiple AWS services..
+This service follows a pay-as-you-go pricing model, making it
+cost-effective for various workloads.</p>
+<h2 id="pricing-model">Pricing Model</h2>
+<p>This cost analysis estimate is based on the following pricing model:
+- <strong>ON DEMAND</strong> pricing (pay-as-you-go) unless otherwise
+specified - Standard service configurations without reserved capacity or
+savings plans - No caching or optimization techniques applied</p>
+<h2 id="assumptions">Assumptions</h2>
+<ul>
+<li>Standard ON DEMAND pricing model for all services</li>
+<li>US East (N. Virginia) region deployment</li>
+<li>Development/MVP usage patterns with moderate traffic</li>
+<li>No reserved capacity or savings plans applied</li>
+<li>DynamoDB on-demand billing mode for simplicity</li>
+<li>Lambda functions with Node.js 18.x runtime</li>
+<li>API Gateway REST API (not HTTP API)</li>
+<li>No data transfer costs between services in same region</li>
+<li>CloudWatch logs and monitoring included in base service costs</li>
+</ul>
+<h2 id="limitations-and-exclusions">Limitations and Exclusions</h2>
+<ul>
+<li>Data transfer costs between regions</li>
+<li>CloudWatch detailed monitoring costs</li>
+<li>AWS CDK deployment costs (minimal)</li>
+<li>Development tools and IDE costs</li>
+<li>Third-party library licensing costs</li>
+<li>SSL certificate costs (using AWS managed certificates)</li>
+<li>Route 53 DNS costs</li>
+<li>S3 costs for CDK deployment artifacts (minimal)</li>
+<li>IAM service costs (free)</li>
+<li>VPC costs (using default VPC)</li>
+</ul>
+<h2 id="cost-breakdown">Cost Breakdown</h2>
+<h3 id="unit-pricing-details">Unit Pricing Details</h3>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 29%" />
+<col style="width: 12%" />
+<col style="width: 14%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Resource Type</th>
+<th>Unit</th>
+<th>Price</th>
+<th>Free Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>Requests</td>
+<td>request</td>
+<td>$0.0000002</td>
+<td>1M requests and 400,000 GB-seconds per month free for first 12
+months</td>
+</tr>
+<tr class="even">
+<td>AWS Lambda</td>
+<td>Compute Tier1</td>
+<td>GB-second (first 6B GB-seconds)</td>
+<td>$0.0000166667</td>
+<td>1M requests and 400,000 GB-seconds per month free for first 12
+months</td>
+</tr>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>Compute Tier2</td>
+<td>GB-second (next 9B GB-seconds)</td>
+<td>$0.0000150000</td>
+<td>1M requests and 400,000 GB-seconds per month free for first 12
+months</td>
+</tr>
+<tr class="even">
+<td>AWS Lambda</td>
+<td>Compute Tier3</td>
+<td>GB-second (over 15B GB-seconds)</td>
+<td>$0.0000133334</td>
+<td>1M requests and 400,000 GB-seconds per month free for first 12
+months</td>
+</tr>
+<tr class="odd">
+<td>Amazon API Gateway</td>
+<td>Requests Tier1</td>
+<td>request (first 333M requests/month)</td>
+<td>$0.0000035</td>
+<td>No free tier for API Gateway</td>
+</tr>
+<tr class="even">
+<td>Amazon API Gateway</td>
+<td>Requests Tier2</td>
+<td>request (next 667M requests/month)</td>
+<td>$0.0000028</td>
+<td>No free tier for API Gateway</td>
+</tr>
+<tr class="odd">
+<td>Amazon API Gateway</td>
+<td>Requests Tier3</td>
+<td>request (next 19B requests/month)</td>
+<td>$0.0000238</td>
+<td>No free tier for API Gateway</td>
+</tr>
+<tr class="even">
+<td>Amazon API Gateway</td>
+<td>Requests Tier4</td>
+<td>request (over 20B requests/month)</td>
+<td>$0.0000151</td>
+<td>No free tier for API Gateway</td>
+</tr>
+<tr class="odd">
+<td>Amazon DynamoDB</td>
+<td>Read Requests</td>
+<td>read request unit</td>
+<td>$0.000000125</td>
+<td>25 GB storage free permanently, 2.5M read requests and 1M write
+requests free for first 12 months</td>
+</tr>
+<tr class="even">
+<td>Amazon DynamoDB</td>
+<td>Write Requests</td>
+<td>write request unit</td>
+<td>$0.000000625</td>
+<td>25 GB storage free permanently, 2.5M read requests and 1M write
+requests free for first 12 months</td>
+</tr>
+<tr class="odd">
+<td>Amazon DynamoDB</td>
+<td>Storage Free</td>
+<td>GB-month (first 25 GB)</td>
+<td>$0.00</td>
+<td>25 GB storage free permanently, 2.5M read requests and 1M write
+requests free for first 12 months</td>
+</tr>
+<tr class="even">
+<td>Amazon DynamoDB</td>
+<td>Storage Paid</td>
+<td>GB-month (beyond 25 GB)</td>
+<td>$0.25</td>
+<td>25 GB storage free permanently, 2.5M read requests and 1M write
+requests free for first 12 months</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cost-calculation">Cost Calculation</h3>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 16%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Usage</th>
+<th>Calculation</th>
+<th>Monthly Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>4 Lambda functions with varying memory and execution patterns (Low
+Usage: 10,000 requests/month, 50,000 GB-seconds, Medium Usage: 100,000
+requests/month, 500,000 GB-seconds, High Usage: 1,000,000
+requests/month, 5,000,000 GB-seconds)</td>
+<td>Low: $0.002 + $0.83 = $0.83, Medium: $0.02 + $8.33 = $8.35, High:
+$0.20 + $83.33 = $83.53 (before free tier)</td>
+<td>$2.85 - $28.50</td>
+</tr>
+<tr class="even">
+<td>Amazon API Gateway</td>
+<td>REST API with multiple endpoints for inventory management (Low
+Usage: 10,000 API requests/month, Medium Usage: 100,000 API
+requests/month, High Usage: 1,000,000 API requests/month)</td>
+<td>Low: $0.035, Medium: $0.35, High: $3.50</td>
+<td>$0.35 - $35.00</td>
+</tr>
+<tr class="odd">
+<td>Amazon DynamoDB</td>
+<td>3 tables with on-demand billing for products, sales, and forecasts
+(Low Usage: 100,000 reads, 20,000 writes, 5 GB storage/month, Medium
+Usage: 1,000,000 reads, 200,000 writes, 15 GB storage/month, High Usage:
+10,000,000 reads, 2,000,000 writes, 50 GB storage/month)</td>
+<td>Low: $0.0125 + $0.0125 + $0 = $0.025, Medium: $0.125 + $0.125 + $0 =
+$0.25, High: $1.25 + $1.25 + $6.25 = $8.75 (before free tier)</td>
+<td>$1.25 - $62.50</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>All services</strong></td>
+<td><strong>Sum of all calculations</strong></td>
+<td><strong>$4.45/month</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="free-tier">Free Tier</h3>
+<p>Free tier information by service: - <strong>AWS Lambda</strong>: 1M
+requests and 400,000 GB-seconds per month free for first 12 months -
+<strong>Amazon API Gateway</strong>: No free tier for API Gateway -
+<strong>Amazon DynamoDB</strong>: 25 GB storage free permanently, 2.5M
+read requests and 1M write requests free for first 12 months</p>
+<h2 id="cost-scaling-with-usage">Cost Scaling with Usage</h2>
+<p>The following table illustrates how cost estimates scale with
+different usage levels:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Low Usage</th>
+<th>Medium Usage</th>
+<th>High Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>$1/month</td>
+<td>$2/month</td>
+<td>$5/month</td>
+</tr>
+<tr class="even">
+<td>Amazon API Gateway</td>
+<td>$0/month</td>
+<td>$0/month</td>
+<td>$0/month</td>
+</tr>
+<tr class="odd">
+<td>Amazon DynamoDB</td>
+<td>$0/month</td>
+<td>$1/month</td>
+<td>$2/month</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-cost-factors">Key Cost Factors</h3>
+<ul>
+<li><strong>AWS Lambda</strong>: 4 Lambda functions with varying memory
+and execution patterns</li>
+<li><strong>Amazon API Gateway</strong>: REST API with multiple
+endpoints for inventory management</li>
+<li><strong>Amazon DynamoDB</strong>: 3 tables with on-demand billing
+for products, sales, and forecasts</li>
+</ul>
+<h2 id="projected-costs-over-time">Projected Costs Over Time</h2>
+<p>The following projections show estimated monthly costs over a
+12-month period based on different growth patterns:</p>
+<p>Base monthly cost calculation:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Monthly Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>$2.85</td>
+</tr>
+<tr class="even">
+<td>Amazon API Gateway</td>
+<td>$0.35</td>
+</tr>
+<tr class="odd">
+<td>Amazon DynamoDB</td>
+<td>$1.25</td>
+</tr>
+<tr class="even">
+<td><strong>Total Monthly Cost</strong></td>
+<td><strong>$4</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Growth Pattern</th>
+<th>Month 1</th>
+<th>Month 3</th>
+<th>Month 6</th>
+<th>Month 12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Steady</td>
+<td>$4/mo</td>
+<td>$4/mo</td>
+<td>$4/mo</td>
+<td>$4/mo</td>
+</tr>
+<tr class="even">
+<td>Moderate</td>
+<td>$4/mo</td>
+<td>$4/mo</td>
+<td>$5/mo</td>
+<td>$7/mo</td>
+</tr>
+<tr class="odd">
+<td>Rapid</td>
+<td>$4/mo</td>
+<td>$5/mo</td>
+<td>$7/mo</td>
+<td>$12/mo</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Steady: No monthly growth (1.0x)</li>
+<li>Moderate: 5% monthly growth (1.05x)</li>
+<li>Rapid: 10% monthly growth (1.1x)</li>
+</ul>
+<h2 id="detailed-cost-analysis">Detailed Cost Analysis</h2>
+<h3 id="pricing-model-1">Pricing Model</h3>
+<p>ON DEMAND</p>
+<h3 id="exclusions">Exclusions</h3>
+<ul>
+<li>Data transfer costs between regions</li>
+<li>CloudWatch detailed monitoring costs</li>
+<li>AWS CDK deployment costs (minimal)</li>
+<li>Development tools and IDE costs</li>
+<li>Third-party library licensing costs</li>
+<li>SSL certificate costs (using AWS managed certificates)</li>
+<li>Route 53 DNS costs</li>
+<li>S3 costs for CDK deployment artifacts (minimal)</li>
+<li>IAM service costs (free)</li>
+<li>VPC costs (using default VPC)</li>
+</ul>
+<h3 id="recommendations">Recommendations</h3>
+<h4 id="immediate-actions">Immediate Actions</h4>
+<ul>
+<li>Start with DynamoDB on-demand billing for unpredictable MVP traffic
+patterns</li>
+<li>Use Lambda free tier effectively by optimizing function memory
+allocation</li>
+<li>Implement API Gateway caching to reduce backend Lambda
+invocations</li>
+<li>Monitor CloudWatch metrics to understand actual usage patterns</li>
+<li>Consider API Gateway HTTP API instead of REST API for 70% cost
+savings if features allow</li>
+</ul>
+<h2 id="cost-optimization-recommendations">Cost Optimization
+Recommendations</h2>
+<h3 id="immediate-actions-1">Immediate Actions</h3>
+<ul>
+<li>Start with DynamoDB on-demand billing for unpredictable MVP traffic
+patterns</li>
+<li>Use Lambda free tier effectively by optimizing function memory
+allocation</li>
+<li>Implement API Gateway caching to reduce backend Lambda
+invocations</li>
+</ul>
+<h3 id="best-practices">Best Practices</h3>
+<ul>
+<li>Regularly review costs with AWS Cost Explorer</li>
+<li>Consider reserved capacity for predictable workloads</li>
+<li>Implement automated scaling based on demand</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>By following the recommendations in this report, you can optimize
+your Inventory Demand Forecasting MVP costs while maintaining
+performance and reliability. Regular monitoring and adjustment of your
+usage patterns will help ensure cost efficiency as your workload
+evolves.</p>
+</body>
+</html>
